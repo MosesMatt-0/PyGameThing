@@ -4,6 +4,8 @@ from time import time
 Directory = "/Users/moses/Program/pygame"
 Debug = True
 #CONFIG
+WindowWidth = 1000
+WindowHeight = 800
 pygame.init()
 canvas = pygame.display.set_mode((1000,800), pygame.RESIZABLE)
 pygame.display.set_caption("Window!")
@@ -88,7 +90,7 @@ if PrevFps=="":
 else:
     TargetFPS=int(PrevFps)
 TargetInverseFPS=1/TargetFPS
-FPS_CTRL=5999*TargetInverseFPS
+FPS_CTRL=9999*TargetInverseFPS
 Speed = 220*TargetInverseFPS
 msPerFrame=None
 KeyDown = False
@@ -111,7 +113,7 @@ while True:
                         WindowWidth = NewWinSize[0]
                         WindowHeight = NewWinSize[1]
             #
-            Rectangle=pygame.Rect(RectangleX, RectangleY, 500, 200)
+            Rectangle=pygame.Rect(RectangleX, RectangleY, 0.5 * WindowWidth, 0.25 * WindowHeight)
             #
             if True in pygame.key.get_pressed():
                 try:
@@ -125,10 +127,10 @@ while True:
                             RectangleY = 0
                         KeyDDown = False
                     elif (event.key == pygame.K_DOWN):
-                        if RectangleY+Speed<=600:
+                        if RectangleY+Speed<=WindowHeight * 0.75:
                             RectangleY+=Speed
                         else:
-                            RectangleY = 600
+                            RectangleY = WindowHeight * 0.75
                         KeyDDown = False
                     elif event.key == pygame.K_BACKSPACE and not KeyDown:
                         TargetFPS = PromptForFps()
@@ -150,6 +152,12 @@ while True:
             pygame.mouse.set_visible(False)
             CurrentMousePos=pygame.mouse.get_pos()
             canvas.blit(CursorImage, pygame.Rect(CurrentMousePos[0]-15, CurrentMousePos[1]-15, 30, 30))
+            #
+            if pygame.mouse.get_pressed()[0]:
+                if CurrentMousePos[0] <= WindowWidth * 0.5:
+                    RectangleX = CurrentMousePos[0]
+                if CurrentMousePos[1] <= WindowHeight * 0.75:
+                    RectangleY = CurrentMousePos[1]
             #
             pygame.display.update()
             #
