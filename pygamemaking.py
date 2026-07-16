@@ -31,7 +31,6 @@ pygame.display.update()
 KeyJustEntered = False
 KeyDown = False
 KeyDDown = False
-ShouldSaveCursor = False
 #Get FPS
 def PromptForFps():
     FpsString = ""
@@ -108,13 +107,6 @@ while True:
                     pygame.quit()
                     break
             Rectangle=pygame.Rect(RectangleX, RectangleY, 500, 200)
-            try:
-                event.key
-                KeyJustEntered = not KeyDown
-                KeyRDown = True
-            except:
-                KeyJustEntered=False
-                KeyRDown=False
             if True in pygame.key.get_pressed():
                 try:
                     if (event.key == pygame.K_ESCAPE):
@@ -142,14 +134,6 @@ while True:
                     elif event.key == pygame.K_d and not KeyDDown: 
                         KeyDDown = True
                         Debug = not Debug
-                    elif event.key == pygame.K_r and KeyRDown:
-                        ShouldSaveCursor = not ShouldSaveCursor
-                        if ShouldSaveCursor:
-                            CursorStates = []
-                        print(CursorStates)
-                    elif event.key == pygame.K_l:
-                        for i in range(len(CursorStates)):
-                            pygame.mouse.set_pos(CursorStates[i])
                 except:
                     1
                 pygame.draw.rect(canvas, (100, 100, 100), Rectangle)
@@ -159,15 +143,7 @@ while True:
             #
             pygame.mouse.set_visible(False)
             CurrentMousePos=pygame.mouse.get_pos()
-            if ShouldSaveCursor:
-                CursorStates.append(CurrentMousePos)
             canvas.blit(CursorImage, pygame.Rect(CurrentMousePos[0]-15, CurrentMousePos[1]-15, 30, 30))
-            #
-            if pygame.mouse.get_pressed()[0]:
-                if CurrentMousePos[0] <= 500:
-                    RectangleX = CurrentMousePos[0]
-                if CurrentMousePos[1] <= 600:
-                    RectangleY = CurrentMousePos[1]
             #
             pygame.display.update()
             #
