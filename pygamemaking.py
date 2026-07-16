@@ -5,7 +5,7 @@ Directory = "/Users/moses/Program/pygame"
 Debug = True
 #CONFIG
 pygame.init()
-canvas = pygame.display.set_mode((1000,800))
+canvas = pygame.display.set_mode((1000,800), pygame.RESIZABLE)
 pygame.display.set_caption("Window!")
 #
 RectangleX=250
@@ -106,7 +106,13 @@ while True:
                 if event.type == pygame.WINDOWCLOSE:
                     pygame.quit()
                     break
+                elif event.type == pygame.VIDEORESIZE:
+                        NewWinSize = event.dict["size"]
+                        WindowWidth = NewWinSize[0]
+                        WindowHeight = NewWinSize[1]
+            #
             Rectangle=pygame.Rect(RectangleX, RectangleY, 500, 200)
+            #
             if True in pygame.key.get_pressed():
                 try:
                     if (event.key == pygame.K_ESCAPE):
