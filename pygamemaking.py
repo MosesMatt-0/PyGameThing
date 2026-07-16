@@ -16,7 +16,7 @@ Rectangle=pygame.Rect(RectangleX, RectangleY, 500, 200)
 CursorImage = pygame.image.load(Directory+"/Cursor.png")
 #
 pygame.font.init()
-Currentfont = pygame.font.SysFont('Helvetica', 60)
+Currentfont = pygame.font.SysFont('Helvetica', 58)
 FpsFont = pygame.font.SysFont('Helvetica', 15)
 #
 TimeKeep=time()
@@ -31,6 +31,7 @@ pygame.display.update()
 KeyJustEntered = False
 KeyDown = False
 KeyDDown = False
+ShouldSaveCursor = False
 #Get FPS
 def PromptForFps():
     FpsString = ""
@@ -88,7 +89,7 @@ if PrevFps=="":
 else:
     TargetFPS=int(PrevFps)
 TargetInverseFPS=1/TargetFPS
-FPS_CTRL=1000*TargetInverseFPS
+FPS_CTRL=5999*TargetInverseFPS
 Speed = 220*TargetInverseFPS
 msPerFrame=None
 KeyDown = False
@@ -107,6 +108,13 @@ while True:
                     pygame.quit()
                     break
             Rectangle=pygame.Rect(RectangleX, RectangleY, 500, 200)
+            try:
+                event.key
+                KeyJustEntered = not KeyDown
+                KeyRDown = True
+            except:
+                KeyJustEntered=False
+                KeyRDown=False
             if True in pygame.key.get_pressed():
                 try:
                     if (event.key == pygame.K_ESCAPE):
@@ -134,14 +142,33 @@ while True:
                     elif event.key == pygame.K_d and not KeyDDown: 
                         KeyDDown = True
                         Debug = not Debug
+                    elif event.key == pygame.K_r and KeyRDown:
+                        ShouldSaveCursor = not ShouldSaveCursor
+                        if ShouldSaveCursor:
+                            CursorStates = []
+                        print(CursorStates)
+                    elif event.key == pygame.K_l:
+                        for i in range(len(CursorStates)):
+                            pygame.mouse.set_pos(CursorStates[i])
                 except:
                     1
                 pygame.draw.rect(canvas, (100, 100, 100), Rectangle)
             else:
                 KeyDown = False
                 canvas.blit(Currentfont.render("C'mon, press a key.", False, (255, 255, 255)), Rectangle)
+            #
             pygame.mouse.set_visible(False)
             CurrentMousePos=pygame.mouse.get_pos()
+            if ShouldSaveCursor:
+                CursorStates.append(CurrentMousePos)
             canvas.blit(CursorImage, pygame.Rect(CurrentMousePos[0]-15, CurrentMousePos[1]-15, 30, 30))
+            #
+            if pygame.mouse.get_pressed()[0]:
+                if CurrentMousePos[0] <= 500:
+                    RectangleX = CurrentMousePos[0]
+                if CurrentMousePos[1] <= 600:
+                    RectangleY = CurrentMousePos[1]
+            #
             pygame.display.update()
+            #
             msPerFrame=round(1000*(time()-TimeKeep), 5)
