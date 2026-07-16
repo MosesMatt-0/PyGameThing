@@ -1,7 +1,7 @@
 import pygame
 from time import time
 #CONFIG
-Directory = "/Users/moses/Program/pygame"
+Directory = "/Users/moses/Program/PyGameThing"
 Debug = True
 #CONFIG
 WindowWidth = 1000
