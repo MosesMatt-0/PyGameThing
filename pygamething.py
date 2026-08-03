@@ -1,7 +1,6 @@
 import pygame
 from time import time
 #CONFIG
-Directory = "."
 Debug = False
 #CONFIG
 WindowWidth = 830
@@ -15,7 +14,7 @@ RectangleY=300
 #
 Rectangle=pygame.Rect(RectangleX, RectangleY, 500, 200)
 #
-CursorImage = pygame.image.load(Directory+"/Cursor.png")
+CursorImage = pygame.image.load("./Cursor.png")
 #
 pygame.font.init()
 Currentfont = pygame.font.SysFont('Helvetica', 58)
@@ -80,12 +79,12 @@ def PromptForFps():
             canvas.fill((0, 0, 0))
             canvas.blit(Currentfont.render("FPS: "+FpsString, False, (200, 200, 200)), FpsInputRectangle)
             pygame.display.update()
-    file = open(Directory+"/save.txt", "w")
+    file = open("./save.txt", "w")
     file.write(FpsString)
     file.close()
     return int(FpsString)
 #
-PrevFps=open(Directory+"/save.txt", "r").read()
+PrevFps=open("./save.txt", "r").read()
 if PrevFps=="":
     TargetFPS=PromptForFps()
 else:
