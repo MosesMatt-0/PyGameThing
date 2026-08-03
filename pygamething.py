@@ -1,13 +1,13 @@
 import pygame
 from time import time
 #CONFIG
-Directory = "/Users/moses/Program/PyGameThing"
-Debug = True
+Directory = "."
+Debug = False
 #CONFIG
-WindowWidth = 1000
-WindowHeight = 800
+WindowWidth = 830
+WindowHeight = 660
 pygame.init()
-canvas = pygame.display.set_mode((1000,800), pygame.RESIZABLE)
+canvas = pygame.display.set_mode((830,660), pygame.RESIZABLE)
 pygame.display.set_caption("Window!")
 #
 RectangleX=250
@@ -33,6 +33,7 @@ pygame.display.update()
 KeyJustEntered = False
 KeyDown = False
 KeyDDown = False
+IsDragging = False
 #Get FPS
 def PromptForFps():
     FpsString = ""
@@ -91,7 +92,7 @@ else:
     TargetFPS=int(PrevFps)
 TargetInverseFPS=1/TargetFPS
 FPS_CTRL=9999*TargetInverseFPS
-Speed = 220*TargetInverseFPS
+Speed = 250*TargetInverseFPS
 msPerFrame=None
 KeyDown = False
 #main loop
@@ -136,7 +137,7 @@ while True:
                         TargetFPS = PromptForFps()
                         TargetInverseFPS=1/TargetFPS
                         FPS_CTRL=1000*TargetInverseFPS
-                        Speed = 220*TargetInverseFPS
+                        Speed = 250*TargetInverseFPS
                         KeyDown = True
                         KeyDDown = False
                     elif event.key == pygame.K_d and not KeyDDown: 
@@ -148,17 +149,19 @@ while True:
             else:
                 KeyDown = False
                 canvas.blit(Currentfont.render("C'mon, press a key.", False, (255, 255, 255)), Rectangle)
-            #
+            #mouse stuff
             pygame.mouse.set_visible(False)
             CurrentMousePos=pygame.mouse.get_pos()
             canvas.blit(CursorImage, pygame.Rect(CurrentMousePos[0]-15, CurrentMousePos[1]-15, 30, 30))
             #
-            if pygame.mouse.get_pressed()[0]:
+            if pygame.mouse.get_pressed()[0] and ((CurrentMousePos[0] >= RectangleX and CurrentMousePos[0] <= RectangleX + WindowWidth * 0.5 and CurrentMousePos[1] >= RectangleY and CurrentMousePos[1] <= RectangleY + WindowHeight * 0.25) or IsDragging):
+                IsDragging = True
                 if CurrentMousePos[0] <= WindowWidth * 0.5:
                     RectangleX = CurrentMousePos[0]
                 if CurrentMousePos[1] <= WindowHeight * 0.75:
                     RectangleY = CurrentMousePos[1]
-            #
+            else:
+                IsDragging = False
+            #end frame
             pygame.display.update()
-            #
             msPerFrame=round(1000*(time()-TimeKeep), 5)

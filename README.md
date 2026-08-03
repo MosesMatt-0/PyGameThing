@@ -1,5 +1,11 @@
-### Drag the folder that this file is directly enclosed onto your desktop. Make sure it was copied. Run setup.zsh using the zsh interpreter.
-## Deletion
-* Run deSetup.zsh using the zsh interpreter. Everything will be automatically deleted.
+# Welcome to [PyGameThing](https://github.com/MosesMatt-0/PyGameThing/)
 
-##### size approx. 35 MB
+## Setup
+
+* run "install.zsh" with the opening mode set to exec
+
+
+
+
+
+###### size approx. 35 MB
